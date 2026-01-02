@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Rifatul Islam | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<section class="hero">
+  <div>
+    <h1>Hi, I'm <span>Md Rifatul Islam</span></h1>
+    <p id="typing"></p>
+    <a href="#contact" class="btn">Hire Me</a>
+  </div>
+</section>
+
+<section>
+  <h2>About Me</h2>
+  <div class="glass reveal">
+    I am a professional Web & App Developer.  
+    I create modern websites, Android apps, AI chatbots  
+    and smooth animated UI experiences.
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="glass card reveal">HTML</div>
+    <div class="glass card reveal">CSS</div>
+    <div class="glass card reveal">JavaScript</div>
+    <div class="glass card reveal">Firebase</div>
+    <div class="glass card reveal">Android</div>
+    <div class="glass card reveal">Game Dev</div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="glass card reveal">AI Chat Application</div>
+    <div class="glass card reveal">Android Games</div>
+    <div class="glass card reveal">Earn & Reward Apps</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="glass reveal">
+    Email: yourmail@gmail.com <br>
+    WhatsApp: +880XXXXXXXXX
+  </div>
+</section>
+
+<footer>
+  © 2026 Md Rifatul Islam
+</footer>
+
+<script>
+// Typing Animation
+const text = "Web Developer | App Developer | UI Designer";
+let i = 0;
+(function typing(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text[i++];
+    setTimeout(typing, 80);
+  }
+})();
+
+// Button Ripple
+document.querySelectorAll(".btn").forEach(btn=>{
+  btn.onclick = e =>{
+    const s = document.createElement("span");
+    s.style.left = e.offsetX + "px";
+    s.style.top = e.offsetY + "px";
+    btn.appendChild(s);
+    setTimeout(()=>s.remove(),600);
+  }
+});
+
+// Scroll Reveal
+const reveals = document.querySelectorAll(".reveal");
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add("show"), i*120);
+    }
+  });
+},{threshold:0.2});
+reveals.forEach(r=>obs.observe(r));
+</script>
+
+</body>
+</html>
